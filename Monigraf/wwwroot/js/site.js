@@ -1,0 +1,1 @@
+// Scripts generales del sitio. Los formularios MVC utilizan antiforgery token.

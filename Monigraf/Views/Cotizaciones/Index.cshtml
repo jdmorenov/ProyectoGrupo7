@@ -1,0 +1,81 @@
+@using ProformaPrint.Models
+@model List<Cotizacion>
+
+@{
+    ViewData["Title"] = "Cotizaciones";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Cotizaciones</h1>
+
+    <a class="btn btn-primary" href="/Cotizaciones/Crear">
+        + Nueva cotización
+    </a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input name="buscar"
+               class="form-control"
+               placeholder="N.º, cliente u orden de compra"
+               value="@Context.Request.Query["buscar"]" />
+    </div>
+
+    <div class="col-md-3">
+        <select name="estado" class="form-select">
+            <option value="">Todos los estados</option>
+
+            @foreach (var s in new[] { "Enviada", "Modificada", "Aprobada" })
+            {
+                <option value="@s"
+                        selected="@(Context.Request.Query["estado"] == s)">
+                    @s
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="col">
+        <button type="submit" class="btn btn-outline-primary">
+            Filtrar
+        </button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Número</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Estado</th>
+                <th>Total (S/)</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var q in Model)
+            {
+                <tr>
+                    <td>@q.Numero</td>
+                    <td>@q.FechaEmision.ToString("dd/MM/yyyy")</td>
+                    <td>@q.RazonSocial</td>
+                    <td>
+                        <span class="badge text-bg-secondary">
+                            @q.Estado
+                        </span>
+                    </td>
+                    <td>@q.Total.ToString("N2")</td>
+                    <td>
+                        <a href="/Cotizaciones/Detalle/@q.CotizacionId"
+                           class="btn btn-sm btn-outline-primary">
+                            Abrir
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

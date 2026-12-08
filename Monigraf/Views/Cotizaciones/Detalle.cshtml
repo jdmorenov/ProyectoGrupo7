@@ -1,0 +1,57 @@
+@using ProformaPrint.Models
+@model Cotizacion
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div><h1>@Model.Numero</h1><p class="text-muted">Detalle de proforma · @Model.FechaEmision.ToString("dd/MM/yyyy")</p></div>
+    <div class="d-flex gap-2"><a class="btn btn-success" href="/Cotizaciones/DescargarPdf/@Model.CotizacionId">Descargar proforma PDF</a><a class="btn btn-outline-primary" href="/Cotizaciones/Editar/@Model.CotizacionId">Editar</a></div>
+</div>
+<div class="card card-body mb-3">
+    <div class="row">
+        <div class="col-md-6">
+            <h5>@Model.RazonSocial</h5>
+            <div>RUC: @Model.Ruc</div>
+            <div>Dirigido a: @(string.IsNullOrWhiteSpace(Model.DirigidoA) ? "No especificado" : Model.DirigidoA)</div>
+            <div>Contacto del cliente: @Model.Contacto</div>
+            <div>Correo: @Model.Correo</div>
+        </div>
+        <div class="col-md-6">
+            <div><b>Estado:</b> @Model.Estado</div>
+            <div><b>Forma de pago:</b> @Model.FormaPago</div>
+            <div><b>Entrega:</b> @Model.TiempoEntrega</div>
+            <div><b>Orden de compra:</b> @Model.OrdenCompra</div>
+            <div><b>Precios:</b> @(Model.IncluyeIgv ? "Incluyen" : "No incluyen") IGV</div>
+        </div>
+    </div>
+</div>
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead><tr><th>Cant.</th><th>Descripción</th><th>Medida</th><th>Material</th><th>Impresión</th><th>Acabados</th><th>Precio unit.</th><th>Total</th></tr></thead>
+        <tbody>
+            @foreach (var l in Model.Lineas)
+            {
+                <tr><td>@l.Cantidad @l.Unidad</td><td>@l.Descripcion</td><td>@l.Medida</td><td>@l.Material</td><td>@l.Impresion</td><td>@l.Acabados</td><td>S/ @l.PrecioUnitario.ToString("N2")</td><td>S/ @l.TotalLinea.ToString("N2")</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div class="row justify-content-end">
+    <div class="col-md-4"><table class="table"><tr><th>Subtotal</th><td class="text-end">S/ @Model.Subtotal.ToString("N2")</td></tr><tr><th>IGV registrado</th><td class="text-end">S/ @Model.Igv.ToString("N2")</td></tr><tr class="table-light"><th>Total</th><th class="text-end">S/ @Model.Total.ToString("N2")</th></tr></table></div>
+</div>
+<div class="card card-body mt-3">
+    <h5>Actualizar estado de la proforma</h5>
+    <form method="post" action="/Cotizaciones/Estado" class="row g-2">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.CotizacionId" />
+        <div class="col-md-4">
+            <label class="form-label">Estado</label>
+            <select name="estado" class="form-select">
+                @foreach (var estado in new[] { "Enviada", "Modificada", "Aprobada" })
+                {
+                    <option value="@estado" selected="@(Model.Estado == estado)">@estado</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4"><label class="form-label">N.º orden de compra</label><input name="ordenCompra" value="@Model.OrdenCompra" class="form-control" placeholder="OC del cliente" /></div>
+        <div class="col-md-2"><label class="form-label">Fecha de OC</label><input name="fechaOrdenCompra" value="@Model.FechaOrdenCompra?.ToString("yyyy-MM-dd")" type="date" class="form-control" /></div>
+        <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100">Actualizar</button></div>
+    </form>
+</div>

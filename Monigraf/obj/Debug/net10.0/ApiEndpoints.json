@@ -1,0 +1,18 @@
+[
+  {
+    "ContainingType": "ProformaPrint.Controllers.ApiController",
+    "Method": "Buscar",
+    "RelativePath": "api/clientes/buscar",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "q",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

@@ -1,0 +1,80 @@
+@using ProformaPrint.Models
+@model List<Cliente>
+
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<div class="d-flex justify-content-between">
+    <h1>Clientes</h1>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input name="buscar"
+               class="form-control"
+               placeholder="Buscar por razón social o RUC" />
+    </div>
+
+    <div class="col">
+        <button type="submit" class="btn btn-outline-primary">Buscar</button>
+    </div>
+</form>
+
+<div class="card card-body mb-3">
+    <h5>Registrar cliente</h5>
+
+    <form method="post" action="/Clientes/Guardar" class="row g-2">
+        @Html.AntiForgeryToken()
+
+        <div class="col-md-4">
+            <input name="RazonSocial"
+                   class="form-control"
+                   placeholder="Razón social / nombre"
+                   required />
+        </div>
+
+        <div class="col-md-2">
+            <input name="Ruc" class="form-control" placeholder="RUC" />
+        </div>
+
+        <div class="col-md-2">
+            <input name="Contacto" class="form-control" placeholder="Contacto" />
+        </div>
+
+        <div class="col-md-2">
+            <input name="Correo" class="form-control" placeholder="Correo" />
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Guardar</button>
+        </div>
+    </form>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>RUC</th>
+                <th>Contacto</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.RazonSocial</td>
+                    <td>@c.Ruc</td>
+                    <td>@c.Contacto</td>
+                    <td>@c.Correo</td>
+                    <td>@c.Telefono</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

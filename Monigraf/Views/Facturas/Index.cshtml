@@ -1,0 +1,92 @@
+@using ProformaPrint.Models
+@model List<Factura>
+
+@{
+    ViewData["Title"] = "Facturación";
+}
+
+<h1>Facturación / control de OC</h1>
+
+<p class="text-muted">
+    Este módulo registra la relación entre una cotización aprobada y la orden de compra del cliente.
+    No emite comprobantes electrónicos tributarios ante SUNAT.
+</p>
+
+<div class="card card-body mb-3">
+    <h5>Generar registro desde cotización aprobada</h5>
+
+    <form method="post" action="/Facturas/Generar" class="row g-2">
+        @Html.AntiForgeryToken()
+
+        <div class="col-md-5">
+            <select name="cotizacionId" class="form-select" required>
+                <option value="">Seleccione cotización aprobada...</option>
+
+                @foreach (var q in (ViewBag.Aprobadas as List<Cotizacion> ?? new List<Cotizacion>()))
+                {
+                    <option value="@q.CotizacionId">
+                        @q.Numero · @q.RazonSocial · S/ @q.Total.ToString("N2")
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <input name="ordenCompra"
+                   class="form-control"
+                   placeholder="Número de orden de compra del cliente"
+                   required />
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary">Registrar</button>
+        </div>
+
+        <div class="col-12 small text-muted">
+            Solo se permite si el estado de la cotización es Aprobada y no tiene registro previo.
+        </div>
+    </form>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input name="buscar"
+               class="form-control"
+               placeholder="Buscar por factura, OC o cliente" />
+    </div>
+
+    <div class="col">
+        <button type="submit" class="btn btn-outline-primary">Buscar</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Registro</th>
+                <th>Cotización</th>
+                <th>Cliente</th>
+                <th>OC cliente</th>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var f in Model)
+            {
+                <tr>
+                    <td>@f.Numero</td>
+                    <td>@f.Cotizacion</td>
+                    <td>@f.RazonSocial</td>
+                    <td>@f.OrdenCompra</td>
+                    <td>@f.FechaEmision.ToString("dd/MM/yyyy")</td>
+                    <td>S/ @f.Total.ToString("N2")</td>
+                    <td>@f.Estado</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,25 @@
+MONIGRAF EIRL - PROYECTO WEB (.NET 10)
+
+VERSIÓN SIMPLE
+- Estados de proforma: Enviada, Modificada y Aprobada.
+- Cada proforma tiene un campo independiente “Dirigido a”.
+- Se conserva la descarga de la proforma en PDF.
+- No incluye emisión de comprobantes SUNAT ni cálculo automático de producción.
+
+ABRIR EN VISUAL STUDIO 2026
+1. Extrae toda esta carpeta.
+2. Abre Monigraf.slnx o Monigraf.csproj.
+3. Espera la restauración de paquetes NuGet.
+4. Abre appsettings.json y reemplaza CAMBIAR_PASSWORD por tu contraseña de SQL Server.
+5. Confirma el servidor localhost,1433 y la base Monigraf.
+6. Compila y ejecuta con F5.
+
+BASE DE DATOS
+- Si ya tienes la base Monigraf, ejecuta primero Actualizar_Monigraf.sql en SSMS.
+- Si vas a crear una base desde cero, ejecuta Monigraf.sql.
+- La actualización agrega DirigidoA y limita los estados a Enviada, Modificada y Aprobada.
+
+INICIO DE SESIÓN
+Conserva el usuario administrador que ya utilizabas en tu base de datos.
+
+El sistema utiliza ASP.NET Core MVC, ADO.NET y procedimientos almacenados.

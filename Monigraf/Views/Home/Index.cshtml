@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Panel de gestión";
+}
+
+<h1>Panel de gestión</h1>
+
+<p class="text-muted">
+    Un solo lugar para consultar los precios,
+    especificaciones y compromisos de cada trabajo.
+</p>
+
+<div class="row g-3">
+
+    <div class="col-md-4">
+        <div class="card metric">
+            <div class="card-body">
+                <div class="text-muted">Cotizaciones</div>
+                <div class="display-5">@ViewBag.Cotizaciones</div>
+                <a href="/Cotizaciones">Ver cotizaciones</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card metric">
+            <div class="card-body">
+                <div class="text-muted">Clientes</div>
+                <div class="display-5">@ViewBag.Clientes</div>
+                <a href="/Clientes">Ver clientes</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card metric">
+            <div class="card-body">
+                <div class="text-muted">Registros de facturación</div>
+                <div class="display-5">@ViewBag.Facturas</div>
+                <a href="/Facturas">Ver facturación</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="mt-4">
+    <a class="btn btn-primary" href="/Cotizaciones/Crear">
+        + Nueva cotización
+    </a>
+</div>
