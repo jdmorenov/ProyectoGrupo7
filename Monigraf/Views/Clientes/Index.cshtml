@@ -38,8 +38,7 @@
 <div class="card card-body mb-3">
     <h5>Registrar cliente</h5>
 
-    <form method="post" action="/Clientes/Guardar"
-          class="row g-2">
+    <form method="post" action="/Clientes/Guardar" class="row g-2">
 
         @Html.AntiForgeryToken()
 
@@ -84,8 +83,7 @@
         </div>
 
         <div class="col-md-2">
-            <button type="submit"
-                    class="btn btn-primary w-100">
+            <button type="submit" class="btn btn-primary w-100">
                 Guardar
             </button>
         </div>
@@ -123,6 +121,21 @@
                            class="btn btn-sm btn-warning">
                             Editar
                         </a>
+
+                        <form asp-controller="Clientes"
+                              asp-action="Desactivar"
+                              asp-route-id="@c.ClienteId"
+                              method="post"
+                              style="display:inline;"
+                              onsubmit="return confirm('¿Estás seguro de desactivar este cliente?');">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-danger">
+                                Desactivar
+                            </button>
+                        </form>
                     </td>
                 </tr>
             }

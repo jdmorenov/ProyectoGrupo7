@@ -46,7 +46,20 @@ public class AppRepository(Db db) {
             Direccion = r.IsDBNull(6) ? null : r.GetString(6)
         };
     }
+    public void DeactivateClient(int id)
+    {
+        using var c = db.Open();
 
+        using var cmd = new SqlCommand(
+            "dbo.usp_Cliente_Desactivar", c)
+        {
+            CommandType = CommandType.StoredProcedure
+        };
+
+        cmd.Parameters.AddWithValue("@ClienteId", id);
+
+        cmd.ExecuteNonQuery();
+    }
     public void SaveClient(Cliente x) { using var c=db.Open(); using var cmd=new SqlCommand("dbo.usp_Cliente_Guardar",c){CommandType=CommandType.StoredProcedure};
   cmd.Parameters.AddWithValue("@ClienteId",x.ClienteId); cmd.Parameters.AddWithValue("@RazonSocial",x.RazonSocial);
   Add(cmd,"@Ruc",x.Ruc); Add(cmd,"@Contacto",x.Contacto); Add(cmd,"@Correo",x.Correo); Add(cmd,"@Telefono",x.Telefono); Add(cmd,"@Direccion",x.Direccion); cmd.ExecuteNonQuery();

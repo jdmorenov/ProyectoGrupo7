@@ -55,4 +55,22 @@ public class ClientesController(AppRepository repo) : Controller
 
         return RedirectToAction("Index");
     }
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Desactivar(int id)
+    {
+        var cliente = repo.Client(id);
+
+        if (cliente == null)
+        {
+            TempData["Error"] = "No se encontró el cliente.";
+            return RedirectToAction("Index");
+        }
+
+        repo.DeactivateClient(id);
+
+        TempData["Ok"] = "Cliente desactivado correctamente.";
+
+        return RedirectToAction("Index");
+    }
 }
