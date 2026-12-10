@@ -75,7 +75,7 @@
                     @for (int i = 0; i < Model.Lineas.Count; i++)
                     {
                         <tr>
-                            <td><input name="Lineas[@i].Cantidad" value="@Model.Lineas[i].Cantidad" type="number" min="0.01" step="0.01" class="form-control form-control-sm" required /></td>
+                            <td><input name="Lineas[@i].Cantidad" value="@Model.Lineas[i].Cantidad" type="number" min="1" step="1" class="form-control form-control-sm" required /></td>
                             <td><input name="Lineas[@i].Unidad" value="@Model.Lineas[i].Unidad" class="form-control form-control-sm" /></td>
                             <td><input name="Lineas[@i].Descripcion" value="@Model.Lineas[i].Descripcion" class="form-control form-control-sm" required /></td>
                             <td><input name="Lineas[@i].Medida" value="@Model.Lineas[i].Medida" class="form-control form-control-sm" /></td>
