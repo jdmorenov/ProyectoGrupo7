@@ -1,6 +1,58 @@
-using Microsoft.AspNetCore.Authorization; using Microsoft.AspNetCore.Mvc; using ProformaPrint.Data; using ProformaPrint.Repository; using ProformaPrint.Models;
+
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using ProformaPrint.Repository;
+using ProformaPrint.Models;
+
 namespace ProformaPrint.Controllers;
-[Authorize] public class ClientesController(AppRepository repo):Controller {
- public IActionResult Index(string? buscar)=>View(repo.Clients(buscar));
- [HttpPost][ValidateAntiForgeryToken] public IActionResult Guardar(Cliente x){if(!ModelState.IsValid)return RedirectToAction("Index"); repo.SaveClient(x); TempData["Ok"]="Cliente guardado."; return RedirectToAction("Index");}
+
+[Authorize]
+public class ClientesController(AppRepository repo) : Controller
+{
+    public IActionResult Index(string? buscar)
+    {
+        return View(repo.Clients(buscar));
+    }
+
+    [HttpGet]
+    public IActionResult Editar(int id)
+    {
+        var cliente = repo.Client(id);
+
+        if (cliente == null)
+        {
+            TempData["Error"] = "No se encontró el cliente.";
+            return RedirectToAction("Index");
+        }
+
+        return View(cliente);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Guardar(Cliente x)
+    {
+        if (string.IsNullOrWhiteSpace(x.RazonSocial))
+        {
+            TempData["Error"] = "La razón social es obligatoria.";
+            return RedirectToAction(
+                x.ClienteId > 0 ? "Editar" : "Index",
+                x.ClienteId > 0 ? new { id = x.ClienteId } : null
+            );
+        }
+
+        if (x.ClienteId > 0 && repo.Client(x.ClienteId) == null)
+        {
+            TempData["Error"] = "El cliente no existe.";
+            return RedirectToAction("Index");
+        }
+
+        repo.SaveClient(x);
+
+        TempData["Ok"] = x.ClienteId > 0
+            ? "Cliente actualizado correctamente."
+            : "Cliente registrado correctamente.";
+
+        return RedirectToAction("Index");
+    }
 }

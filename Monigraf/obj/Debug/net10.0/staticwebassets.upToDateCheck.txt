@@ -1,7 +1,0 @@
-wwwroot\css\site.css
-wwwroot\images\logo-monigraf.png
-wwwroot\js\quote.js
-wwwroot\js\site.js
-D:\5TO CICLO CIBERTEC\DESARROLLO SERVICIOS WEB 1\PROYECTO GRUPAL\Monigraf\wwwroot\css\site.css
-D:\5TO CICLO CIBERTEC\DESARROLLO SERVICIOS WEB 1\PROYECTO GRUPAL\Monigraf\wwwroot\js\quote.js
-D:\5TO CICLO CIBERTEC\DESARROLLO SERVICIOS WEB 1\PROYECTO GRUPAL\Monigraf\wwwroot\js\site.js

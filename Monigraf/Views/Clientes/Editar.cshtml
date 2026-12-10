@@ -1,0 +1,89 @@
+﻿@model ProformaPrint.Models.Cliente
+
+@{
+    ViewData["Title"] = "Editar cliente";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Editar cliente</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post" action="/Clientes/Guardar">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="ClienteId"
+                       value="@Model.ClienteId" />
+
+                <div class="mb-3">
+                    <label class="form-label">Razón social</label>
+                    <input name="RazonSocial"
+                           value="@Model.RazonSocial"
+                           class="form-control"
+                           maxlength="180"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">RUC</label>
+                    <input name="Ruc"
+                           value="@Model.Ruc"
+                           class="form-control"
+                           maxlength="11" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Contacto</label>
+                    <input name="Contacto"
+                           value="@Model.Contacto"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Correo electrónico</label>
+                    <input name="Correo"
+                           type="email"
+                           value="@Model.Correo"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Teléfono</label>
+                    <input name="Telefono"
+                           value="@Model.Telefono"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Dirección</label>
+                    <input name="Direccion"
+                           value="@Model.Direccion"
+                           class="form-control" />
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Guardar cambios
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

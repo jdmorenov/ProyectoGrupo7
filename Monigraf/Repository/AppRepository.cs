@@ -17,7 +17,37 @@ public class AppRepository(Db db) {
   while(r.Read()) a.Add(new(){ClienteId=r.GetInt32(0),RazonSocial=r.GetString(1),Ruc=r.IsDBNull(2)?null:r.GetString(2),Contacto=r.IsDBNull(3)?null:r.GetString(3),Correo=r.IsDBNull(4)?null:r.GetString(4),Telefono=r.IsDBNull(5)?null:r.GetString(5),Direccion=r.IsDBNull(6)?null:r.GetString(6)});
   return a;
  }
- public void SaveClient(Cliente x) { using var c=db.Open(); using var cmd=new SqlCommand("dbo.usp_Cliente_Guardar",c){CommandType=CommandType.StoredProcedure};
+
+    public Cliente? Client(int id)
+    {
+        using var c = db.Open();
+
+        using var cmd = new SqlCommand(@"
+        SELECT ClienteId, RazonSocial, Ruc, Contacto,
+               Correo, Telefono, Direccion
+        FROM dbo.Clientes
+        WHERE ClienteId = @id AND Activo = 1", c);
+
+        cmd.Parameters.AddWithValue("@id", id);
+
+        using var r = cmd.ExecuteReader();
+
+        if (!r.Read())
+            return null;
+
+        return new Cliente
+        {
+            ClienteId = r.GetInt32(0),
+            RazonSocial = r.GetString(1),
+            Ruc = r.IsDBNull(2) ? null : r.GetString(2),
+            Contacto = r.IsDBNull(3) ? null : r.GetString(3),
+            Correo = r.IsDBNull(4) ? null : r.GetString(4),
+            Telefono = r.IsDBNull(5) ? null : r.GetString(5),
+            Direccion = r.IsDBNull(6) ? null : r.GetString(6)
+        };
+    }
+
+    public void SaveClient(Cliente x) { using var c=db.Open(); using var cmd=new SqlCommand("dbo.usp_Cliente_Guardar",c){CommandType=CommandType.StoredProcedure};
   cmd.Parameters.AddWithValue("@ClienteId",x.ClienteId); cmd.Parameters.AddWithValue("@RazonSocial",x.RazonSocial);
   Add(cmd,"@Ruc",x.Ruc); Add(cmd,"@Contacto",x.Contacto); Add(cmd,"@Correo",x.Correo); Add(cmd,"@Telefono",x.Telefono); Add(cmd,"@Direccion",x.Direccion); cmd.ExecuteNonQuery();
  }

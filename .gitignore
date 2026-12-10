@@ -1,0 +1,20 @@
+
+# Visual Studio
+.vs/
+**/.vs/
+Monigraf/.vs/
+
+# Archivos de compilacion
+[Bb]in/
+[Oo]bj/
+Monigraf/bin/
+Monigraf/obj/
+
+# Archivos temporales
+*.user
+*.suo
+*.cache
+*.log
+
+# Configuracion local
+appsettings.Development.json
