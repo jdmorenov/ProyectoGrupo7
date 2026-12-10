@@ -8,21 +8,6 @@
 }
 
 <h1>Clientes</h1>
-
-@if (TempData["Ok"] != null)
-{
-    <div class="alert alert-success">
-        @TempData["Ok"]
-    </div>
-}
-
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger">
-        @TempData["Error"]
-    </div>
-}
-
 <!-- Filtros -->
 <form method="get" asp-controller="Clientes" asp-action="Index"
       class="row g-2 mb-3">
