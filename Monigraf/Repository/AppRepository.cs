@@ -11,12 +11,40 @@ public class AppRepository(Db db) {
   cmd.Parameters.AddWithValue("@e",email); using var r=cmd.ExecuteReader();
   return r.Read()? (r.GetInt32(0),r.GetString(1),r.GetString(2),r.GetString(3),r.GetString(4)):null;
  }
- public List<Cliente> Clients(string? q=null) {
-  using var c=db.Open(); using var cmd=new SqlCommand("dbo.usp_Cliente_Listar",c){CommandType=CommandType.StoredProcedure};
-  cmd.Parameters.AddWithValue("@Buscar",(object?)q??DBNull.Value); using var r=cmd.ExecuteReader(); var a=new List<Cliente>();
-  while(r.Read()) a.Add(new(){ClienteId=r.GetInt32(0),RazonSocial=r.GetString(1),Ruc=r.IsDBNull(2)?null:r.GetString(2),Contacto=r.IsDBNull(3)?null:r.GetString(3),Correo=r.IsDBNull(4)?null:r.GetString(4),Telefono=r.IsDBNull(5)?null:r.GetString(5),Direccion=r.IsDBNull(6)?null:r.GetString(6)});
-  return a;
- }
+
+    public List<Cliente> Clients(string? q = null, bool activo = true)
+    {
+        using var c = db.Open();
+
+        using var cmd = new SqlCommand("dbo.usp_Cliente_Listar", c)
+        {
+            CommandType = CommandType.StoredProcedure
+        };
+
+        cmd.Parameters.AddWithValue("@Buscar", (object?)q ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@Activo", activo);
+
+        using var r = cmd.ExecuteReader();
+
+        var a = new List<Cliente>();
+
+        while (r.Read())
+        {
+            a.Add(new()
+            {
+                ClienteId = r.GetInt32(0),
+                RazonSocial = r.GetString(1),
+                Ruc = r.IsDBNull(2) ? null : r.GetString(2),
+                Contacto = r.IsDBNull(3) ? null : r.GetString(3),
+                Correo = r.IsDBNull(4) ? null : r.GetString(4),
+                Telefono = r.IsDBNull(5) ? null : r.GetString(5),
+                Direccion = r.IsDBNull(6) ? null : r.GetString(6)
+            });
+        }
+
+        return a;
+    }
+
 
     public Cliente? Client(int id)
     {
@@ -58,6 +86,18 @@ public class AppRepository(Db db) {
 
         cmd.Parameters.AddWithValue("@ClienteId", id);
 
+        cmd.ExecuteNonQuery();
+    }
+    public void ReactivateClient(int id)
+    {
+        using var c = db.Open();
+
+        using var cmd = new SqlCommand("dbo.usp_Cliente_Reactivar", c)
+        {
+            CommandType = CommandType.StoredProcedure
+        };
+
+        cmd.Parameters.AddWithValue("@ClienteId", id);
         cmd.ExecuteNonQuery();
     }
     public void SaveClient(Cliente x) { using var c=db.Open(); using var cmd=new SqlCommand("dbo.usp_Cliente_Guardar",c){CommandType=CommandType.StoredProcedure};

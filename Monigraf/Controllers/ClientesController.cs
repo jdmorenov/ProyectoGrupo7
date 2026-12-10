@@ -9,9 +9,12 @@ namespace ProformaPrint.Controllers;
 [Authorize]
 public class ClientesController(AppRepository repo) : Controller
 {
-    public IActionResult Index(string? buscar)
+    public IActionResult Index(string? buscar, bool activo = true)
     {
-        return View(repo.Clients(buscar));
+        ViewBag.Activo = activo;
+        ViewBag.Buscar = buscar;
+
+        return View(repo.Clients(buscar, activo));
     }
 
     [HttpGet]
@@ -72,5 +75,15 @@ public class ClientesController(AppRepository repo) : Controller
         TempData["Ok"] = "Cliente desactivado correctamente.";
 
         return RedirectToAction("Index");
+    }
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Reactivar(int id)
+    {
+        repo.ReactivateClient(id);
+
+        TempData["Ok"] = "Cliente reactivado correctamente.";
+
+        return RedirectToAction("Index", new { activo = false });
     }
 }

@@ -3,6 +3,8 @@
 
 @{
     ViewData["Title"] = "Clientes";
+    bool mostrarActivos = ViewBag.Activo == null || (bool)ViewBag.Activo;
+    string? buscar = ViewBag.Buscar as string;
 }
 
 <h1>Clientes</h1>
@@ -21,75 +23,96 @@
     </div>
 }
 
-<form method="get" class="row g-2 mb-3">
-    <div class="col-md-5">
+<!-- Filtros -->
+<form method="get" asp-controller="Clientes" asp-action="Index"
+      class="row g-2 mb-3">
+
+    <div class="col-md-4">
         <input name="buscar"
+               value="@buscar"
                class="form-control"
                placeholder="Buscar por razón social o RUC" />
     </div>
 
-    <div class="col">
+    <div class="col-md-3">
+        <select name="activo" class="form-select">
+            <option value="true" selected="@(mostrarActivos)">
+                Clientes activos
+            </option>
+            <option value="false" selected="@(!mostrarActivos)">
+                Clientes desactivados
+            </option>
+        </select>
+    </div>
+
+    <div class="col-auto">
         <button type="submit" class="btn btn-outline-primary">
-            Buscar
+            Filtrar
         </button>
     </div>
 </form>
 
-<div class="card card-body mb-3">
-    <h5>Registrar cliente</h5>
+<!-- Registro de clientes -->
+@if (mostrarActivos)
+{
+    <div class="card card-body mb-3">
+        <h5>Registrar cliente</h5>
 
-    <form method="post" action="/Clientes/Guardar" class="row g-2">
+        <form method="post" action="/Clientes/Guardar" class="row g-2">
 
-        @Html.AntiForgeryToken()
+            @Html.AntiForgeryToken()
 
-        <div class="col-md-4">
-            <input name="RazonSocial"
-                   class="form-control"
-                   placeholder="Razón social / nombre"
-                   maxlength="180"
-                   required />
-        </div>
+            <div class="col-md-4">
+                <input name="RazonSocial"
+                       class="form-control"
+                       placeholder="Razón social / nombre"
+                       maxlength="180"
+                       required />
+            </div>
 
-        <div class="col-md-2">
-            <input name="Ruc"
-                   class="form-control"
-                   placeholder="RUC"
-                   maxlength="11" />
-        </div>
+            <div class="col-md-2">
+                <input name="Ruc"
+                       class="form-control"
+                       placeholder="RUC"
+                       maxlength="11" />
+            </div>
 
-        <div class="col-md-2">
-            <input name="Contacto"
-                   class="form-control"
-                   placeholder="Contacto" />
-        </div>
+            <div class="col-md-2">
+                <input name="Contacto"
+                       class="form-control"
+                       placeholder="Contacto" />
+            </div>
 
-        <div class="col-md-2">
-            <input name="Correo"
-                   type="email"
-                   class="form-control"
-                   placeholder="Correo" />
-        </div>
+            <div class="col-md-2">
+                <input name="Correo"
+                       type="email"
+                       class="form-control"
+                       placeholder="Correo" />
+            </div>
 
-        <div class="col-md-2">
-            <input name="Telefono"
-                   class="form-control"
-                   placeholder="Teléfono" />
-        </div>
+            <div class="col-md-2">
+                <input name="Telefono"
+                       class="form-control"
+                       placeholder="Teléfono" />
+            </div>
 
-        <div class="col-md-10">
-            <input name="Direccion"
-                   class="form-control"
-                   placeholder="Dirección" />
-        </div>
+            <div class="col-md-10">
+                <input name="Direccion"
+                       class="form-control"
+                       placeholder="Dirección" />
+            </div>
 
-        <div class="col-md-2">
-            <button type="submit" class="btn btn-primary w-100">
-                Guardar
-            </button>
-        </div>
-    </form>
-</div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    Guardar
+                </button>
+            </div>
 
+        </form>
+    </div>
+}
+
+<!-- Tabla de clientes -->
 <div class="table-responsive">
     <table class="table table-striped table-hover align-middle">
 
@@ -105,48 +128,73 @@
         </thead>
 
         <tbody>
-            @foreach (var c in Model)
-            {
-                <tr>
-                    <td>@c.RazonSocial</td>
-                    <td>@c.Ruc</td>
-                    <td>@c.Contacto</td>
-                    <td>@c.Correo</td>
-                    <td>@c.Telefono</td>
-
-                    <td>
-                        <a asp-controller="Clientes"
-                           asp-action="Editar"
-                           asp-route-id="@c.ClienteId"
-                           class="btn btn-sm btn-warning">
-                            Editar
-                        </a>
-
-                        <form asp-controller="Clientes"
-                              asp-action="Desactivar"
-                              asp-route-id="@c.ClienteId"
-                              method="post"
-                              style="display:inline;"
-                              onsubmit="return confirm('¿Estás seguro de desactivar este cliente?');">
-
-                            @Html.AntiForgeryToken()
-
-                            <button type="submit"
-                                    class="btn btn-sm btn-danger">
-                                Desactivar
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            }
-
             @if (Model.Count == 0)
             {
                 <tr>
                     <td colspan="6" class="text-center">
-                        No hay clientes registrados.
+                        No se encontraron clientes.
                     </td>
                 </tr>
+            }
+            else
+            {
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td>@c.RazonSocial</td>
+                        <td>@c.Ruc</td>
+                        <td>@c.Contacto</td>
+                        <td>@c.Correo</td>
+                        <td>@c.Telefono</td>
+
+                        <td>
+                            @if (mostrarActivos)
+                            {
+                                <a asp-controller="Clientes"
+                                   asp-action="Editar"
+                                   asp-route-id="@c.ClienteId"
+                                   class="btn btn-sm btn-warning">
+                                    Editar
+                                </a>
+
+                                <form asp-controller="Clientes"
+                                      asp-action="Desactivar"
+                                      asp-route-id="@c.ClienteId"
+                                      method="post"
+                                      style="display:inline;"
+                                      onsubmit="return confirm('¿Estás seguro de desactivar este cliente?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger">
+                                        Desactivar
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    Desactivado
+                                </span>
+
+                                <form asp-controller="Clientes"
+                                      asp-action="Reactivar"
+                                      asp-route-id="@c.ClienteId"
+                                      method="post"
+                                      style="display:inline;"
+                                      onsubmit="return confirm('¿Deseas reactivar este cliente?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit" class="btn btn-sm btn-success">
+                                        Reactivar
+                                    </button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
             }
         </tbody>
 
